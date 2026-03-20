@@ -45,33 +45,16 @@ class Product:
         """Shows the stats of an item"""
         return f"{self.name}, Price: ${self.price}, Quantity: {self.quantity}"
 
-    def buy(self, quantity):
-        """Lets you buy the item if the quantity is ok"""
-        if quantity <= 0:
+    def buy(self, requested_quantity):
+        """Lets you buy the item if the requested_quantity is ok"""
+        if not self.is_active():
+            raise Exception("The requested product is not available anymore")
+        if requested_quantity <= 0:
             raise Exception("You nee to buy at least 1 item")
-        if quantity > self.quantity:
+        if requested_quantity > self.quantity:
             raise Exception("We dont have that many items")
 
-        self.set_quantity(self.quantity - quantity)
-        return self.price * quantity
+        self.set_quantity(self.quantity - requested_quantity)
+        return self.price * requested_quantity
 
-
-
-def main():
-
-    bose = Product("Bose QuietComfort Earbuds", price=250, quantity=500)
-    mac = Product("MacBook Air M2", price=1450, quantity=100)
-
-    print(bose.buy(50))
-    print(mac.buy(100))
-    print(mac.is_active())
-
-    bose.show()
-    mac.show()
-
-    bose.set_quantity(1000)
-    bose.show()
-
-if __name__ == "__main__":
-    main()
 

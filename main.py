@@ -1,14 +1,6 @@
 import products
 import store
 
-
-# setup initial stock of inventory
-product_list = [ products.Product("MacBook Air M2", price=1450, quantity=100),
-                 products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),
-                 products.Product("Google Pixel 7", price=500, quantity=250)
-               ]
-best_buy = store.Store(product_list)
-
 def list_all_products(choosen_store):
     """This function lists all products in the store"""
     sortiment = choosen_store.get_all_products()
@@ -20,7 +12,7 @@ def list_all_products(choosen_store):
     return sortiment
 
 def show_total_amount(choosen_store):
-    """Returns the quantity of all listed and available products"""
+    """Returns the requested_quantity of all listed and available products"""
     all_products = choosen_store.get_total_quantity()
     print(f"Total of {all_products} items in store\n")
 
@@ -91,4 +83,15 @@ def start(choosen_store):
             print("Goodbye!")
             break
 
-start(best_buy)
+def main():
+    # setup initial stock of inventory
+    product_list = [products.Product("MacBook Air M2", price=1450, quantity=100),
+                    products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),
+                    products.Product("Google Pixel 7", price=500, quantity=250)
+                    ]
+    best_buy = store.Store(product_list)
+
+    start(best_buy)
+
+if __name__ == "__main__":
+    main()
